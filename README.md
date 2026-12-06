@@ -1,16 +1,26 @@
-# React + Vite
+# series-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+עבודת בית 2 בקורס React: דף הקטלוג של SeriesHub, עם כרטיס לכל סדרה, סינון ומיון, ורשימת פרקים שנפתחת בתוך הכרטיס.
 
-Currently, two official plugins are available:
+## הרצה
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```
+npm install
+npm run dev
+```
 
-## React Compiler
+ואז פותחים בדפדפן את `http://localhost:5173`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## תשובות לשאלות
 
-## Expanding the Oxlint configuration
+### 1. למה המסך לא השתנה, למרות ש־`votes` גדל?
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+`votes` היה משתנה רגיל בתוך הפונקציה. הלחיצה באמת הגדילה אותו, אבל React לא יודע על שינוי במשתנה רגיל, ולכן לא צייר את הרכיב מחדש. וגם אילו היה מצייר, הפונקציה הייתה רצה מההתחלה, ו־`let votes = 0` היה מחזיר אותו לאפס. `useState` שומר את הערך אצל React בין רינדור לרינדור, והקריאה ל־`setVotes` אומרת ל־React לצייר את הרכיב מחדש עם הערך החדש.
+
+### 2. איזה `key` בחרתי, ולמה לא index?
+
+בחרתי `key={id}`, ה־id של הסדרה מתוך הנתונים: הוא ייחודי, ונשאר צמוד לאותה סדרה גם כשהרשימה מסוננת או ממוינת. ה־index הוא רק המקום של הכרטיס ברשימה, והוא משתנה בכל סינון ומיון. עם index, React היה חושב שהכרטיס במקום הראשון הוא אותו כרטיס גם כשמוצגת שם עכשיו סדרה אחרת, וה־state של הכרטיס (שמורה, פרקים פתוחים) היה עובר לסדרה הלא נכונה.
+
+### 3. למה מיינתי עותק?
+
+`sort` לא מחזירה מערך חדש, אלא מסדרת מחדש את המערך שעליו קוראים לה. לכן קודם עשיתי עותק עם `slice()`, ומיינתי רק אותו. אילו הייתי ממיין את `series` עצמו, הסדר המקורי של הנתונים היה הולך לאיבוד: אחרי שמכבים את "מיון לפי שנה" הסדרות היו נשארות ממוינות, כי כבר לא היה מאיפה לקחת את הסדר המקורי.
