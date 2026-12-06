@@ -1,6 +1,6 @@
 import SeriesCard from "./SeriesCard.jsx";
 
-function SeriesList({ series }) {
+function SeriesList({ series, savedIds, onSave }) {
   const cards = series.map(({ id, title, genre, startYear, creator, ended, nextSeason, seasons }) => (
     <SeriesCard
       key={id}
@@ -11,6 +11,8 @@ function SeriesList({ series }) {
       ended={ended}
       nextYear={nextSeason?.year}
       seasons={seasons}
+      isSaved={savedIds.includes(id)}
+      onSave={() => onSave(id)}
     />
   ));
 

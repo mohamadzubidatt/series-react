@@ -6,6 +6,13 @@ import { platform, series } from "./data/series.js";
 function App() {
   const [runningOnly, setRunningOnly] = useState(false);
   const [byYear, setByYear] = useState(false);
+  // Kept here and not in SeriesCard, so a card hidden by the filter doesn't lose it.
+  const [savedIds, setSavedIds] = useState([]);
+
+  const toggleSaved = id =>
+    setSavedIds(current =>
+      current.includes(id) ? current.filter(savedId => savedId !== id) : [...current, id]
+    );
 
   // The visible list is not state: it is computed again from the two buttons on every render.
   const filtered = runningOnly ? series.filter(show => show.ended === false) : series;
@@ -15,7 +22,7 @@ function App() {
 
   return (
     <>
-      <Header platform={platform} count={series.length} />
+      <Header platform={platform} count={series.length} savedCount={savedIds.length} />
       <main className="page">
         <div className="toolbar">
           <button
@@ -32,7 +39,7 @@ function App() {
           </button>
         </div>
         <h2 className="page__title">הסדרות ({visible.length})</h2>
-        <SeriesList series={visible} />
+        <SeriesList series={visible} savedIds={savedIds} onSave={toggleSaved} />
       </main>
     </>
   );
